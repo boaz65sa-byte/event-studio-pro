@@ -251,6 +251,33 @@
       }
       .steps { margin: 0; padding-inline-start: 1.2em; }
       .steps li { margin: 8px 0; }
+      .order-form { display: grid; gap: 10px; margin-top: 14px; }
+      .order-form label { display: block; font-size: 0.92rem; color: var(--dim); }
+      .order-form input, .order-form select {
+        width: 100%;
+        margin-top: 4px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(7,11,22,0.55);
+        color: #fff;
+        font: inherit;
+      }
+      .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .check { display: flex; gap: 10px; align-items: flex-start; color: #d5dcf0; }
+      .check input { width: auto; margin-top: 4px; accent-color: #f2c94c; }
+      .order-form button[type="submit"] {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(90deg, #f2c94c, #ffe28a);
+        color: #1a1404;
+      }
+      .order-form button[type="submit"]:disabled { opacity: 0.55; cursor: wait; }
+      .err { color: #ff8a8a; min-height: 1.2em; }
+      @media (max-width: 860px) { .order-grid { grid-template-columns: 1fr; } }
       footer {
         padding: 28px 0 48px;
         color: var(--dim);
@@ -266,7 +293,10 @@
     <header class="nav">
       <div class="wrap nav-inner">
         <div class="brand-mark">EVENT STUDIO PRO<small>פתרונות יצירתיים · בועז סעדה</small></div>
-        <a class="cta" href="#buy">לקנות עכשיו · 100 שקל</a>
+        <div style="display:flex;gap:10px;align-items:center">
+          <a class="cta" href="order.html" id="myOrderNav" hidden>ההזמנה שלי</a>
+          <a class="cta" href="#buy">לקנות עכשיו · 100 שקל</a>
+        </div>
       </div>
     </header>
 
@@ -342,15 +372,47 @@
             <button class="copy" type="button" id="copyPhone">העתיקו את המספר</button>
             <ol class="steps">
               <li>מעבירים <strong>100 שקל</strong> בביט או בפייבוקס למספר למעלה.</li>
-              <li>שולחים צילום קבלה + שם מלא + אימייל ל־<a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a>.</li>
-              <li>מקבלים סיריאל + התוכנה + הסמפלרים.</li>
+              <li>ממלאים את טופס ההזמנה משמאל, מסמנים שקראתם את ההצהרה, ומאשרים.</li>
+              <li>ההזמנה נשלחת למוכר. אצלכם נשארת הזמנה פתוחה עם כל הפרטים.</li>
+              <li>אחרי האישור תקבלו סיריאל + התוכנה + הסמפלרים.</li>
             </ol>
             <p style="color:var(--dim)">אין תשלום אוטומטי באתר. אחרי אישור ידני — הכל אצלכם.</p>
-            <p style="color:var(--dim)">ההעברה והשימוש מהווים הסכמה ל<a href="terms.html">תנאי השימוש והגבלת האחריות</a> (עברית / English).</p>
           </div>
-          <div>
-            <img src="images/hero-studio.png" alt="הסטודיו רץ על המחשב ליד הקליד" style="width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:22px;border:1px solid var(--border)" />
-          </div>
+          <form class="pay-box" id="order" novalidate>
+            <h2>טופס הזמנה</h2>
+            <p>מלאו פרטים אישיים. בלי שני הסימונים למטה ההזמנה לא נשלחת.</p>
+            <div class="order-form">
+              <div class="order-grid">
+                <label>שם מלא *<input name="fullName" required autocomplete="name" /></label>
+                <label>אימייל *<input name="email" type="email" required autocomplete="email" dir="ltr" /></label>
+                <label>טלפון *<input name="phone" required autocomplete="tel" dir="ltr" /></label>
+                <label>עיר<input name="city" autocomplete="address-level2" /></label>
+                <label>איך שילמתם
+                  <select name="payMethod">
+                    <option>ביט</option>
+                    <option>פייבוקס</option>
+                  </select>
+                </label>
+                <label>סטטוס תשלום
+                  <select name="paid">
+                    <option>שילמתי עכשיו</option>
+                    <option>אשלם ואעדכן</option>
+                  </select>
+                </label>
+              </div>
+              <label>אסמכתא / מספר העברה<input name="payRef" placeholder="לא חובה · לא את הסיריאל" /></label>
+              <label class="check">
+                <input name="readTerms" type="checkbox" required />
+                <span>קראתי את <a href="terms.html" target="_blank" rel="noopener">ההצהרה ותנאי השימוש</a> (עברית / English) ואני מסכים להם.</span>
+              </label>
+              <label class="check">
+                <input name="confirmOrder" type="checkbox" required />
+                <span>אני מאשר את ההזמנה: רישיון Event Studio Pro לכל החיים ב־100 שקל, והפרטים יישלחו למוכר.</span>
+              </label>
+              <p class="err" id="orderErr"></p>
+              <button type="submit" id="orderGo">שלחו הזמנה פתוחה</button>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -372,9 +434,10 @@
     </main>
 
     <footer>
-      <div class="wrap">© פתרונות יצירתיים — בועז סעדה · <a href="https://bs-simple.com">bs-simple.com</a> · <a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a> · <a href="terms.html">תנאי שימוש</a></div>
+      <div class="wrap">© פתרונות יצירתיים — בועז סעדה · <a href="https://bs-simple.com">bs-simple.com</a> · <a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a> · <a href="terms.html">תנאי שימוש</a> · <a href="order.html">הזמנה פתוחה</a></div>
     </footer>
 
+    <script src="order.js"></script>
     <script>
       const btn = document.getElementById("copyPhone");
       const phone = "0547606629";
@@ -385,6 +448,49 @@
         } catch {
           btn.textContent = phone;
         }
+      });
+      if (loadOrder()) document.getElementById("myOrderNav").hidden = false;
+
+      const form = document.getElementById("order");
+      const go = document.getElementById("orderGo");
+      const err = document.getElementById("orderErr");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        err.textContent = "";
+        const data = new FormData(form);
+        if (!data.get("readTerms")) {
+          err.textContent = "יש לסמן שקראתם את ההצהרה.";
+          return;
+        }
+        if (!data.get("confirmOrder")) {
+          err.textContent = "יש לסמן אישור הזמנה.";
+          return;
+        }
+        const order = {
+          id: newOrderId(),
+          createdAt: nowStamp(),
+          fullName: String(data.get("fullName") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          phone: String(data.get("phone") || "").trim(),
+          city: String(data.get("city") || "").trim(),
+          payMethod: String(data.get("payMethod") || ""),
+          paid: String(data.get("paid") || ""),
+          payRef: String(data.get("payRef") || "").trim(),
+        };
+        if (!order.fullName || !order.email || !order.phone) {
+          err.textContent = "מלאו שם, אימייל וטלפון.";
+          return;
+        }
+        go.disabled = true;
+        go.textContent = "שולחים…";
+        saveOrder(order);
+        try {
+          await sendOrderToSeller(order);
+        } catch {
+          window.location.href = orderMailto(order);
+          return;
+        }
+        window.location.href = "order.html";
       });
     </script>
   </body>

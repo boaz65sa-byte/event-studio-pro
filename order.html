@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>הזמנה פתוחה — Event Studio Pro</title>
+    <style>
+      :root { --bg:#070b16; --text:#eef2ff; --dim:#9aa8c7; --gold:#f2c94c; --ok:#3dd68c; --border:rgba(90,120,200,.28); }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.55; }
+      .wrap { width:min(720px, calc(100% - 32px)); margin:0 auto; padding:36px 0 64px; }
+      a { color:#8cb4ff; }
+      .pulse { display:inline-flex; gap:8px; align-items:center; color:var(--ok); border:1px solid rgba(61,214,140,.4); border-radius:999px; padding:6px 12px; font-weight:700; }
+      .pulse i { width:8px; height:8px; border-radius:50%; background:var(--ok); }
+      h1 { margin:16px 0 8px; }
+      .card { background:rgba(22,29,46,.78); border:1px solid var(--border); border-radius:18px; padding:18px; margin:16px 0; }
+      .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); }
+      .row span { color:var(--dim); }
+      .row b { text-align:end; }
+      .btn { display:inline-flex; margin:6px 6px 0 0; padding:10px 16px; border-radius:999px; font-weight:700; text-decoration:none; border:0; cursor:pointer; }
+      .main { background:linear-gradient(90deg,#f2c94c,#ffe28a); color:#1a1404; }
+      .ghost { background:#182240; color:#fff; }
+      .dim { color:var(--dim); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p><a href="index.html">← חזרה לדף הקנייה</a></p>
+      <div id="empty" hidden>
+        <h1>אין הזמנה פתוחה במחשב הזה</h1>
+        <p>מלאו את הטופס בדף הקנייה. אחרי השליחה תופיע כאן ההזמנה עם כל הפרטים.</p>
+        <a class="btn main" href="index.html#order">לטופס ההזמנה</a>
+      </div>
+      <div id="box" hidden>
+        <div class="pulse"><i></i> הזמנה פתוחה</div>
+        <h1>ההזמנה שלכם נשלחה</h1>
+        <p class="dim">הפרטים הגיעו למוכר. אחרי אישור התשלום תקבלו במייל סיריאל + התוכנה + הסמפלרים.</p>
+        <div class="card" id="rows"></div>
+        <p class="dim">שמרו את מספר ההזמנה. הסיריאל לא מופיע כאן — הוא יישלח בנפרד.</p>
+        <button class="btn main" type="button" onclick="window.print()">הדפסת ההזמנה</button>
+        <a class="btn ghost" href="terms.html">תנאי השימוש</a>
+        <a class="btn ghost" href="index.html#buy">לתשלום ביט / פייבוקס</a>
+      </div>
+    </div>
+    <script src="order.js"></script>
+    <script>
+      const order = loadOrder();
+      const empty = document.getElementById("empty");
+      const box = document.getElementById("box");
+      if (!order) {
+        empty.hidden = false;
+      } else {
+        box.hidden = false;
+        const rows = [
+          ["מספר הזמנה", order.id],
+          ["סטטוס", "פתוחה — ממתינים לאישור המוכר"],
+          ["תאריך", order.createdAt],
+          ["שם", order.fullName],
+          ["אימייל", order.email],
+          ["טלפון", order.phone],
+          ["עיר", order.city || "—"],
+          ["מוצר", "Event Studio Pro · רישיון לכל החיים"],
+          ["סכום", "100 שקל"],
+          ["אמצעי תשלום", order.payMethod],
+          ["סטטוס תשלום", order.paid],
+          ["אסמכתא", order.payRef || "—"],
+          ["קרא את ההצהרה", "כן"],
+          ["אישר את ההזמנה", "כן"],
+        ];
+        document.getElementById("rows").innerHTML = rows
+          .map(([k, v]) => `<div class="row"><span>${k}</span><b>${v}</b></div>`)
+          .join("");
+      }
+    </script>
+  </body>
+</html>
