@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Studio Pro — הסטודיו למקצבים כבר כאן</title>
+    <meta name="description" content="Event Studio Pro — כותבים מקצב במחשב ומוציאים לקטרון, קורג וג׳נוס. 100 שקל לכל החיים. ביט ופייבוקס 0547606629." />
+    <style>
+      :root {
+        --bg: #070b16;
+        --panel: rgba(22, 29, 46, 0.78);
+        --text: #eef2ff;
+        --dim: #9aa8c7;
+        --accent: #3d7cff;
+        --gold: #f2c94c;
+        --ok: #3dd68c;
+        --border: rgba(90, 120, 200, 0.28);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.55;
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        z-index: -2;
+        background:
+          radial-gradient(40% 40% at 85% 10%, rgba(61, 124, 255, 0.35), transparent 55%),
+          radial-gradient(35% 40% at 10% 80%, rgba(242, 201, 76, 0.16), transparent 50%),
+          radial-gradient(30% 30% at 50% 40%, rgba(90, 40, 180, 0.22), transparent 60%),
+          #070b16;
+        animation: aurora 16s ease-in-out infinite alternate;
+      }
+      @keyframes aurora {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+      }
+      a { color: #8cb4ff; }
+      .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: rgba(7, 11, 22, 0.72);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+      }
+      .brand-mark { font-weight: 800; letter-spacing: 0.04em; }
+      .brand-mark small { display: block; color: var(--dim); font-weight: 600; letter-spacing: 0.16em; font-size: 0.7rem; }
+      .nav a.cta {
+        background: linear-gradient(90deg, #2f6bff, #6aa0ff);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        box-shadow: 0 0 24px rgba(61, 124, 255, 0.45);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 36px;
+        align-items: center;
+        padding: 48px 0 28px;
+      }
+      .pulse {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(61, 214, 140, 0.12);
+        border: 1px solid rgba(61, 214, 140, 0.4);
+        color: var(--ok);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .pulse i {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 0 0 rgba(61, 214, 140, 0.7);
+        animation: ping 1.6s infinite;
+      }
+      @keyframes ping {
+        0% { box-shadow: 0 0 0 0 rgba(61, 214, 140, 0.65); }
+        70% { box-shadow: 0 0 0 12px rgba(61, 214, 140, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(61, 214, 140, 0); }
+      }
+      h1 {
+        margin: 14px 0 10px;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        line-height: 1.15;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(90deg, #fff, #f2c94c 55%, #6aa0ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead { font-size: 1.15rem; color: #d5dcf0; }
+      .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 18px 0; }
+      .price {
+        font-size: clamp(2.4rem, 6vw, 3.6rem);
+        font-weight: 800;
+        color: var(--gold);
+        text-shadow: 0 0 28px rgba(242, 201, 76, 0.35);
+      }
+      .price-note { color: var(--dim); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-main {
+        background: linear-gradient(90deg, #f2c94c, #ffe28a);
+        color: #1a1404;
+        box-shadow: 0 8px 28px rgba(242, 201, 76, 0.28);
+      }
+      .btn-ghost {
+        color: #fff;
+        border-color: var(--border);
+        background: rgba(255,255,255,0.04);
+      }
+      .stage-photo {
+        width: 100%;
+        height: 420px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+        object-fit: cover;
+        animation: ken 18s ease-in-out infinite alternate;
+      }
+      @keyframes ken {
+        from { transform: scale(1) translateY(0); }
+        to { transform: scale(1.06) translateY(-8px); }
+      }
+      .ticker {
+        margin: 56px 0 10px;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        gap: 28px;
+        animation: slide 28s linear infinite;
+        color: var(--gold);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      @keyframes slide { to { transform: translateX(50%); } }
+      h2 { font-size: 1.7rem; margin: 0 0 8px; }
+      .section { padding: 42px 0; }
+      .reveal { opacity: 0; transform: translateY(22px); animation: rise 0.8s ease forwards; }
+      .reveal:nth-child(2) { animation-delay: 0.08s; }
+      .reveal:nth-child(3) { animation-delay: 0.16s; }
+      .reveal:nth-child(4) { animation-delay: 0.24s; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(242, 201, 76, 0.45);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+      }
+      .card img {
+        width: 100%;
+        height: 132px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 12px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        transition: transform 0.6s ease;
+      }
+      .gallery img:hover { transform: scale(1.03); }
+      .stack { display: grid; gap: 12px; }
+      .pay {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .pay-box {
+        background: linear-gradient(160deg, rgba(47,107,255,0.18), rgba(242,201,76,0.08));
+        border: 1px solid rgba(242, 201, 76, 0.35);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 0 40px rgba(47,107,255,0.15);
+      }
+      .phone {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        direction: ltr;
+        unicode-bidi: isolate;
+        margin: 8px 0 12px;
+      }
+      button.copy {
+        cursor: pointer;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 700;
+        background: #2f6bff;
+        color: #fff;
+      }
+      .steps { margin: 0; padding-inline-start: 1.2em; }
+      .steps li { margin: 8px 0; }
+      footer {
+        padding: 28px 0 48px;
+        color: var(--dim);
+        border-top: 1px solid var(--border);
+      }
+      @media (max-width: 860px) {
+        .hero, .gallery, .pay { grid-template-columns: 1fr; }
+        .stage-photo { height: 260px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand-mark">EVENT STUDIO PRO<small>פתרונות יצירתיים · בועז סעדה</small></div>
+        <a class="cta" href="#buy">לקנות עכשיו · 100 שקל</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <div class="pulse"><i></i> חדש באוויר · הסטודיו כבר רץ</div>
+          <h1>כותבים מקצב במחשב.<br /><em>הקליד מנגן אותו.</em></h1>
+          <p class="lead">
+            Event Studio Pro — סטודיו חי למקצבים לקטרון Event, קורג Pa / Pa5X ו־Yamaha Genos.
+            חלון ברים, מקלדת שנדלקת, GLOBAL, סמפלרים, וייצוא לקליד או לקיובייס.
+          </p>
+          <div class="price-row">
+            <span class="price">100 שקל</span>
+            <span class="price-note">לכל החיים. כולל עדכונים. בלי מנוי.</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-main" href="#buy">מעבירים ביט / פייבוקס</a>
+            <a class="btn btn-ghost" href="#look">רואים את התוכנה</a>
+          </div>
+        </div>
+        <img class="stage-photo" src="images/hero-studio.png" alt="סטודיו עם קליד ומסך Event Studio Pro" />
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>KETRON EVENT</span><span>KORG PA5X</span><span>YAMAHA GENOS</span><span>CUBASE</span><span>סמפלרים חיים</span><span>מפת תופים</span>
+          <span>KETRON EVENT</span><span>KORG PA5X</span><span>YAMAHA GENOS</span><span>CUBASE</span><span>סמפלרים חיים</span><span>מפת תופים</span>
+        </div>
+      </div>
+
+      <section class="wrap section" id="look">
+        <h2>זה נראה כמו סטודיו — כי זה סטודיו</h2>
+        <p class="lead">תמונות מהכלים שבתוך התוכנה, ומהסטודיו ליד הקליד.</p>
+        <div class="gallery">
+          <img src="images/hero-keys.png" alt="מקלדת חיה — התווים נדלקים עם הנגינה" />
+          <div class="stack">
+            <img src="images/app/family-piano.png" alt="פסנתר מתוך ספריית הכלים" />
+            <img src="images/app/family-drums.png" alt="תופים מתוך ספריית הכלים" />
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>הכלים ששומעים — מהתוכנה עצמה</h2>
+        <p>פסנתר, תופים, גיטרה, מיתרים, בס, סמפלר. בוחרים לסט, משבצים לסטייל, והמקצב כבר מדבר.</p>
+        <div class="cards">
+          <article class="card reveal"><img src="images/app/family-piano.png" alt="" /><strong>פסנתר</strong><p>הבסיס לסטייל. נכתב בחלון הברים או מהקלידים.</p></article>
+          <article class="card reveal"><img src="images/app/family-drums.png" alt="" /><strong>תופים חיים</strong><p>מפת תופים חיה + נגינה שנדלקת על המקלדת.</p></article>
+          <article class="card reveal"><img src="images/app/family-guitar.png" alt="" /><strong>גיטרה</strong><p>ריפים לסקשנים. קול לכל הסטייל או לסקשן.</p></article>
+          <article class="card reveal"><img src="images/app/family-strings.png" alt="" /><strong>מיתרים</strong><p>כינורות וסמפלרים — גם מתיקיית השולחן.</p></article>
+          <article class="card reveal"><img src="images/app/family-bass.png" alt="" /><strong>בס</strong><p>הקו שסוחב את הלהקה בכל Intro / Var / Ending.</p></article>
+          <article class="card reveal"><img src="images/app/family-brass.png" alt="" /><strong>פליטים וסינת</strong><p>בראס, ליד ופד — המשפחות שבמסך הקול.</p></article>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>מה מקבלים היום</h2>
+        <div class="cards">
+          <article class="card reveal"><strong>1 · סיריאל לכל החיים</strong><p>קוד רכישה. עדכונים נכנסים לאותו קוד. בלי אינטרנט אחרי ההפעלה.</p></article>
+          <article class="card reveal"><strong>2 · התוכנה</strong><p>התקנה Setup או הפעלה בלי התקנה Portable. עברית במסך הראשון.</p></article>
+          <article class="card reveal"><strong>3 · הסמפלרים</strong><p>ספריית הכלים — אותן תמונות שראיתם למעלה, ואת הסאונד שמאחוריהן.</p></article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="buy">
+        <div class="pay">
+          <div class="pay-box">
+            <div class="pulse"><i></i> פותחים עכשיו · 100 שקל</div>
+            <h2>ביט או פייבוקס</h2>
+            <p>אותו מספר. מעבירים, שולחים קבלה, ומקבלים את הסטודיו.</p>
+            <div class="phone" id="phone">0547606629</div>
+            <button class="copy" type="button" id="copyPhone">העתיקו את המספר</button>
+            <ol class="steps">
+              <li>מעבירים <strong>100 שקל</strong> בביט או בפייבוקס למספר למעלה.</li>
+              <li>שולחים צילום קבלה + שם מלא + אימייל ל־<a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a>.</li>
+              <li>מקבלים סיריאל + התוכנה + הסמפלרים.</li>
+            </ol>
+            <p style="color:var(--dim)">אין תשלום אוטומטי באתר. אחרי אישור ידני — הכל אצלכם.</p>
+          </div>
+          <div>
+            <img src="images/hero-studio.png" alt="הסטודיו רץ על המחשב ליד הקליד" style="width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:22px;border:1px solid var(--border)" />
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>התקנה בארבע דקות</h2>
+        <ol class="steps">
+          <li>Setup: לחיצה כפולה, בחירת שפה, תיקייה, קיצור בשולחן העבודה.</li>
+          <li>או Portable: לחיצה כפולה — בלי התקנה.</li>
+          <li>מדביקים את הסיריאל במסך ההפעלה.</li>
+          <li>חולצים את הסמפלרים וטוענים מתפריט הסמפלרים בעורך.</li>
+        </ol>
+        <p>ואז: פרויקט חדש או ייבוא .KST / MIDI, בחירת כלים, כתיבה בברים, ייצוא לקטרון / קורג / קיובייס.</p>
+      </section>
+
+      <section class="wrap section">
+        <h2>שאלה? רעיון? בקשה?</h2>
+        <p>כתבו ל־<a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a>. מרוצים — שתפו חבר קלידן. את הסיריאל משאירים אצלכם.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© פתרונות יצירתיים — בועז סעדה · <a href="https://bs-simple.com">bs-simple.com</a> · <a href="mailto:boaz65sa@gmail.com">boaz65sa@gmail.com</a></div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("copyPhone");
+      const phone = "0547606629";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(phone);
+          btn.textContent = "הועתק. פתחו ביט או פייבוקס";
+        } catch {
+          btn.textContent = phone;
+        }
+      });
+    </script>
+  </body>
+</html>
