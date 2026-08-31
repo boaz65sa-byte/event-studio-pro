@@ -142,6 +142,63 @@
         border-color: var(--border);
         background: rgba(255,255,255,0.04);
       }
+      .video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #05070f;
+        box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      }
+      .video-frame iframe, .video-frame video, .video-frame img.poster {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        object-fit: cover;
+        display: block;
+      }
+      .video-note { color: var(--dim); margin-top: 10px; }
+      .live-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .live-grid img {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+      }
+      .live-stack { display: grid; gap: 12px; }
+      .tour-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .tour-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .tour-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        border: 0;
+      }
+      .tour-card p { margin: 10px 14px 14px; color: #d5dcf0; }
+      .tour-card strong { display: block; margin: 12px 14px 0; }
+      @media (max-width: 860px) { .tour-grid { grid-template-columns: 1fr; } }
       .stage-photo {
         width: 100%;
         height: 420px;
@@ -284,7 +341,7 @@
         border-top: 1px solid var(--border);
       }
       @media (max-width: 860px) {
-        .hero, .gallery, .pay { grid-template-columns: 1fr; }
+        .hero, .gallery, .pay, .live-grid { grid-template-columns: 1fr; }
         .stage-photo { height: 260px; }
       }
     </style>
@@ -315,10 +372,11 @@
           </div>
           <div class="hero-actions">
             <a class="btn btn-main" href="#buy">מעבירים ביט / פייבוקס</a>
+            <a class="btn btn-ghost" href="#video">רואים סרטון</a>
             <a class="btn btn-ghost" href="#look">רואים את התוכנה</a>
           </div>
         </div>
-        <img class="stage-photo" src="images/hero-studio.png" alt="סטודיו עם קליד ומסך Event Studio Pro" />
+        <img class="stage-photo" src="images/live/tour-03-editor.png" alt="עורך המקצבים החי בתוך Event Studio Pro — דוגמת בלוז איטי" />
       </section>
 
       <div class="ticker" aria-hidden="true">
@@ -328,15 +386,53 @@
         </div>
       </div>
 
+      <section class="wrap section" id="video">
+        <h2>90 שניות — רואים את הסטודיו</h2>
+        <p class="lead">צילום חי מהתוכנה, לא הדמיה. כשהסרטון מוכן הוא יושב כאן. בינתיים — המסכים האמיתיים.</p>
+        <div class="video-frame" id="demoVideoBox">
+          <div id="ytMount" data-yt=""></div>
+          <video id="localDemo" controls playsinline poster="images/live/tour-03-editor.png">
+            <source src="video/demo-90s.mp4" type="video/mp4" />
+          </video>
+          <img class="poster" id="videoPoster" src="images/live/tour-03-editor.png" alt="עורך המקצבים החי בתוך Event Studio Pro" hidden />
+        </div>
+        <p class="video-note">מחיר במסך: 100 שקל לכל החיים. ביט / פייבוקס 0547606629.</p>
+      </section>
+
       <section class="wrap section" id="look">
-        <h2>זה נראה כמו סטודיו — כי זה סטודיו</h2>
-        <p class="lead">תמונות מהכלים שבתוך התוכנה, ומהסטודיו ליד הקליד.</p>
-        <div class="gallery">
-          <img src="images/hero-keys.png" alt="מקלדת חיה — התווים נדלקים עם הנגינה" />
-          <div class="stack">
-            <img src="images/app/family-piano.png" alt="פסנתר מתוך ספריית הכלים" />
-            <img src="images/app/family-drums.png" alt="תופים מתוך ספריית הכלים" />
-          </div>
+        <h2>סיור חי בתוכנה — צולם מהמסך עכשיו</h2>
+        <p class="lead">לא הדמיה. נכנסנו לתוכנה, לחצנו «בלוז איטי», והעורך נפתח עם תופים, בס, גיטרה ופסנתר.</p>
+        <div class="tour-grid">
+          <article class="tour-card">
+            <img src="images/live/tour-02-home.png" alt="מסך הבית — התחל מדוגמה" />
+            <strong>1 · בית</strong>
+            <p>שבעה מסכים במקום אחד. למטה: בלוז איטי, ואלס, 8־Beat — לחיצה טוענת לעורך.</p>
+          </article>
+          <article class="tour-card">
+            <img src="images/live/tour-03-editor.png" alt="עורך מקצבים עם דוגמת בלוז" />
+            <strong>2 · עורך מקצבים</strong>
+            <p>ראשי A במז׳ור מסומן. טמפו 70. נגן ירוק. תשעה טראקים מימין. ספריית דגימות משמאל.</p>
+          </article>
+          <article class="tour-card">
+            <img src="images/live/tour-06-sound.png" alt="סטים שלי — פתיחת סט לקטרון קורג ויamaha" />
+            <strong>3 · סטים שלי</strong>
+            <p>שלושה שלבים: פותחים סט, בוחרים סטייל, טוענים לעורך. Ketron · Korg Pa5X · Yamaha. ייצוא לקליד מהכותרת.</p>
+          </article>
+          <article class="tour-card">
+            <img src="images/live/tour-05-pads.png" alt="תבניות קול — כינורות וסמפלרים" />
+            <strong>4 · תבניות קול</strong>
+            <p>כינורות JUZI על המסך (Ciguligu, Emreh, Strings Turk). «טען סמפלרים אמיתיים» ו«מלא פערים».</p>
+          </article>
+          <article class="tour-card">
+            <img src="images/live/tour-04-mystyles.png" alt="פרפורמנס — שבעה סטים" />
+            <strong>5 · פרפורמנס</strong>
+            <p>שבעה סטים × 18 סלוטים. גוררים כרטיס על כרטיס כמו Move. FILE / OVERVIEW / MIDI MAP.</p>
+          </article>
+          <article class="tour-card">
+            <img src="images/live/tour-01.png" alt="מסך קנייה 100 שקל" />
+            <strong>6 · קנייה</strong>
+            <p>100 שקל לכל החיים. ביט ופייבוקס 0547606629. סיריאל + התוכנה + הסמפלרים. בלי מנוי.</p>
+          </article>
         </div>
       </section>
 
@@ -450,6 +546,37 @@
         }
       });
       if (loadOrder()) document.getElementById("myOrderNav").hidden = false;
+
+      (function setupDemoVideo() {
+        const ytId = (document.getElementById("ytMount").getAttribute("data-yt") || "").trim();
+        const video = document.getElementById("localDemo");
+        const poster = document.getElementById("videoPoster");
+        const mount = document.getElementById("ytMount");
+        if (ytId) {
+          video.hidden = true;
+          const frame = document.createElement("iframe");
+          frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId);
+          frame.title = "Event Studio Pro";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          frame.allowFullscreen = true;
+          mount.appendChild(frame);
+          return;
+        }
+        video.addEventListener("error", () => {
+          video.hidden = true;
+          poster.hidden = false;
+        });
+        const src = video.querySelector("source");
+        fetch(src.getAttribute("src"), { method: "HEAD" }).then((r) => {
+          if (!r.ok) {
+            video.hidden = true;
+            poster.hidden = false;
+          }
+        }).catch(() => {
+          video.hidden = true;
+          poster.hidden = false;
+        });
+      })();
 
       const form = document.getElementById("order");
       const go = document.getElementById("orderGo");
