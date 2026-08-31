@@ -152,12 +152,56 @@
         background: #05070f;
         box-shadow: 0 24px 70px rgba(0,0,0,0.45);
       }
-      .video-frame iframe, .video-frame video, .video-frame img.poster {
+      .video-frame iframe, .video-frame video, .video-frame img.poster, .video-frame .slide-img {
         width: 100%;
         height: 100%;
         border: 0;
         object-fit: cover;
+        object-position: top;
         display: block;
+      }
+      .slide-show { position: absolute; inset: 0; }
+      .slide-img { animation: ken 8s ease-in-out infinite alternate; }
+      .slide-cap {
+        position: absolute;
+        right: 16px;
+        bottom: 44px;
+        left: 16px;
+        background: rgba(7, 11, 22, 0.72);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-weight: 700;
+      }
+      .slide-bar {
+        position: absolute;
+        right: 16px;
+        left: 16px;
+        bottom: 16px;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(255,255,255,0.15);
+        overflow: hidden;
+      }
+      .slide-bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--gold);
+        transition: width 0.2s linear;
+      }
+      .slide-toggle {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        background: rgba(7,11,22,0.75);
+        color: #fff;
+        border: 1px solid var(--border);
       }
       .video-note { color: var(--dim); margin-top: 10px; }
       .live-grid {
@@ -387,14 +431,17 @@
       </div>
 
       <section class="wrap section" id="video">
-        <h2>90 שניות — רואים את הסטודיו</h2>
-        <p class="lead">צילום חי מהתוכנה, לא הדמיה. כשהסרטון מוכן הוא יושב כאן. בינתיים — המסכים האמיתיים.</p>
+        <h2>סיור חי בתוכנה</h2>
+        <p class="lead">המסכים האמיתיים רצים כאן. לוחצים הפעלה — עוברים בית → עורך → סטים שלי → קנייה.</p>
         <div class="video-frame" id="demoVideoBox">
           <div id="ytMount" data-yt=""></div>
-          <video id="localDemo" controls playsinline poster="images/live/tour-03-editor.png">
-            <source src="video/demo-90s.mp4" type="video/mp4" />
-          </video>
-          <img class="poster" id="videoPoster" src="images/live/tour-03-editor.png" alt="עורך המקצבים החי בתוך Event Studio Pro" hidden />
+          <video id="localDemo" controls playsinline hidden></video>
+          <div class="slide-show" id="slideShow">
+            <img class="slide-img" id="slideImg" src="images/live/tour-02-home.png" alt="סיור חי ב-Event Studio Pro" />
+            <button type="button" class="slide-toggle" id="slideToggle" aria-label="השהה">❚❚</button>
+            <div class="slide-cap" id="slideCap">1 / 6 · בית — התחל מדוגמה</div>
+            <div class="slide-bar"><i id="slideBar"></i></div>
+          </div>
         </div>
         <p class="video-note">מחיר במסך: 100 שקל לכל החיים. ביט / פייבוקס 0547606629.</p>
       </section>
@@ -548,11 +595,24 @@
       if (loadOrder()) document.getElementById("myOrderNav").hidden = false;
 
       (function setupDemoVideo() {
+        const slides = [
+          { src: "images/live/tour-02-home.png", cap: "1 / 6 · בית — התחל מדוגמה" },
+          { src: "images/live/tour-03-editor.png", cap: "2 / 6 · עורך — בלוז איטי טעון, טמפו 70" },
+          { src: "images/live/tour-06-sound.png", cap: "3 / 6 · סטים שלי — פותחים סט לקטרון / קורג / Yamaha" },
+          { src: "images/live/tour-05-pads.png", cap: "4 / 6 · תבניות קול — כינורות וסמפלרים" },
+          { src: "images/live/tour-04-mystyles.png", cap: "5 / 6 · פרפורמנס — שבעה סטים" },
+          { src: "images/live/tour-01.png", cap: "6 / 6 · קנייה — 100 שקל לכל החיים" },
+        ];
         const ytId = (document.getElementById("ytMount").getAttribute("data-yt") || "").trim();
         const video = document.getElementById("localDemo");
-        const poster = document.getElementById("videoPoster");
+        const show = document.getElementById("slideShow");
+        const img = document.getElementById("slideImg");
+        const cap = document.getElementById("slideCap");
+        const bar = document.getElementById("slideBar");
+        const toggle = document.getElementById("slideToggle");
         const mount = document.getElementById("ytMount");
         if (ytId) {
+          show.hidden = true;
           video.hidden = true;
           const frame = document.createElement("iframe");
           frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(ytId);
@@ -562,19 +622,53 @@
           mount.appendChild(frame);
           return;
         }
-        video.addEventListener("error", () => {
-          video.hidden = true;
-          poster.hidden = false;
-        });
-        const src = video.querySelector("source");
-        fetch(src.getAttribute("src"), { method: "HEAD" }).then((r) => {
-          if (!r.ok) {
-            video.hidden = true;
-            poster.hidden = false;
+
+        let i = 0;
+        let playing = true;
+        let started = 0;
+        const MS = 4500;
+        function paint(resetBar) {
+          img.src = slides[i].src;
+          img.alt = slides[i].cap;
+          cap.textContent = slides[i].cap;
+          if (resetBar) {
+            started = Date.now();
+            bar.style.width = "0%";
           }
-        }).catch(() => {
-          video.hidden = true;
-          poster.hidden = false;
+        }
+        function tick() {
+          if (!playing) return;
+          const p = Math.min(1, (Date.now() - started) / MS);
+          bar.style.width = p * 100 + "%";
+          if (p >= 1) {
+            i = (i + 1) % slides.length;
+            paint(true);
+          }
+          requestAnimationFrame(tick);
+        }
+        toggle.addEventListener("click", () => {
+          playing = !playing;
+          toggle.textContent = playing ? "❚❚" : "▶";
+          toggle.setAttribute("aria-label", playing ? "השהה" : "נגן");
+          if (playing) {
+            started = Date.now() - (parseFloat(bar.style.width) / 100) * MS;
+            requestAnimationFrame(tick);
+          }
+        });
+        paint(true);
+        requestAnimationFrame(tick);
+
+        const probe = document.createElement("video");
+        probe.preload = "metadata";
+        probe.src = "video/demo-90s.mp4";
+        probe.addEventListener("loadedmetadata", () => {
+          if (!(probe.duration > 0.4) || !isFinite(probe.duration)) return;
+          playing = false;
+          show.hidden = true;
+          video.hidden = false;
+          video.src = probe.src;
+          video.controls = true;
+          video.setAttribute("playsinline", "");
         });
       })();
 
